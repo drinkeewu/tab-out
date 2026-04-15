@@ -1477,6 +1477,35 @@ document.addEventListener('input', async (e) => {
 
 
 /* ----------------------------------------------------------------
+   THEME DETECTION — Auto-follow system dark mode
+   ---------------------------------------------------------------- */
+
+/**
+ * initThemeDetection()
+ *
+ * Listens for system theme changes and automatically updates the UI.
+ * No manual toggle needed — follows prefers-color-scheme automatically.
+ */
+function initThemeDetection() {
+  // Check if browser supports dark mode detection
+  if (!window.matchMedia) return;
+
+  const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  // Log initial theme for debugging
+  console.log('[tab-out] Theme mode:', darkModeQuery.matches ? 'dark' : 'light');
+
+  // Listen for theme changes (e.g., when user changes system settings)
+  darkModeQuery.addEventListener('change', (e) => {
+    console.log('[tab-out] Theme changed to:', e.matches ? 'dark' : 'light');
+    // CSS variables automatically update via @media query
+    // No need to manually update styles
+  });
+}
+
+
+/* ----------------------------------------------------------------
    INITIALIZE
    ---------------------------------------------------------------- */
+initThemeDetection();
 renderDashboard();

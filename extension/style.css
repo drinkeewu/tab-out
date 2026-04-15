@@ -20,6 +20,25 @@
   --shadow: rgba(26, 22, 19, 0.06);
 }
 
+/* Dark mode — automatically follows system preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e5e0;
+    --paper: #1a1613;
+    --warm-gray: #2d2925;
+    --muted: #9a918a;
+    --accent-amber: #d4874e;
+    --accent-sage: #6b9174;
+    --accent-slate: #6b7c8b;
+    --accent-rose: #c46a6a;
+    --status-active: #4d8a5a;
+    --status-cooling: #c89a3e;
+    --status-abandoned: #c46a6a;
+    --card-bg: #221f1b;
+    --shadow: rgba(0, 0, 0, 0.3);
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -38,6 +57,13 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 0;
+}
+
+/* Dark mode texture adjustment */
+@media (prefers-color-scheme: dark) {
+  body::before {
+    opacity: 0.5;
+  }
 }
 
 .container {
