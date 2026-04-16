@@ -1505,7 +1505,29 @@ function initThemeDetection() {
 
 
 /* ----------------------------------------------------------------
+   PAGE VISIBILITY — Auto-refresh when returning to the tab
+   ---------------------------------------------------------------- */
+
+/**
+ * initVisibilityListener()
+ *
+ * Listens for when the user switches back to the Tab Out page.
+ * When the page becomes visible again, re-fetch tabs and re-render
+ * so the dashboard always shows the current state.
+ */
+function initVisibilityListener() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      console.log('[tab-out] Page visible again, refreshing dashboard');
+      renderDashboard();
+    }
+  });
+}
+
+
+/* ----------------------------------------------------------------
    INITIALIZE
    ---------------------------------------------------------------- */
 initThemeDetection();
+initVisibilityListener();
 renderDashboard();
