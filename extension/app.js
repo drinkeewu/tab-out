@@ -346,14 +346,14 @@ function playCloseSound() {
  */
 function shootConfetti(x, y) {
   const colors = [
-    '#c8713a', // amber
-    '#e8a070', // amber light
-    '#5a7a62', // sage
-    '#8aaa92', // sage light
-    '#5a6b7a', // slate
-    '#8a9baa', // slate light
-    '#d4b896', // warm paper
-    '#b35a5a', // rose
+    '#4285f4', // Google Blue
+    '#8ab4f8', // Blue light
+    '#34a853', // Google Green
+    '#81c995', // Green light
+    '#fbbc04', // Google Yellow
+    '#fdd663', // Yellow light
+    '#ea4335', // Google Red
+    '#f28b82', // Red light
   ];
 
   const particleCount = 17;
@@ -819,7 +819,7 @@ function renderDomainCard(group) {
   </span>`;
 
   const dupeBadge = hasDupes
-    ? `<span class="open-tabs-badge" style="color:var(--accent-amber);background:rgba(200,113,58,0.08);">
+    ? `<span class="open-tabs-badge" style="color:var(--google-blue-dark);background:var(--google-blue-light);">
         ${totalExtras} duplicate${totalExtras !== 1 ? 's' : ''}
       </span>`
     : '';

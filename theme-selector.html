@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主题选择器 - Tab Out</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f5f5f5;
+      padding: 40px 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #202124;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #5f6368;
+      margin-bottom: 48px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .theme-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 3px solid transparent;
+    }
+
+    .theme-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      transform: translateY(-4px);
+    }
+
+    .theme-card.selected {
+      border-color: #4285f4;
+    }
+
+    .theme-preview {
+      height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-name {
+      font-size: 18px;
+      font-weight: 600;
+      padding: 20px 24px 8px;
+    }
+
+    .theme-description {
+      font-size: 14px;
+      color: #5f6368;
+      padding: 0 24px 24px;
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       THEME 1: Material Light
+       ============================================ */
+    .theme-material-light .theme-preview {
+      background: #ffffff;
+    }
+
+    .theme-material-light .mock-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 16px 24px;
+    }
+
+    .theme-material-light .mock-greeting {
+      font-size: 22px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .theme-material-light .mock-date {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .theme-material-light .mock-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      margin: 16px 24px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .theme-material-light .mock-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-material-light .mock-badge {
+      background: #e8f0fe;
+      color: #1967d2;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .theme-material-light .mock-tab {
+      background: #f8f9fa;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #202124;
+      border-left: 3px solid #4285f4;
+    }
+
+    .theme-material-light .mock-btn {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    /* ============================================
+       THEME 2: Chrome Dark
+       ============================================ */
+    .theme-chrome-dark .theme-preview {
+      background: #202124;
+    }
+
+    .theme-chrome-dark .mock-header {
+      background: #202124;
+      border-bottom: 1px solid #3c4043;
+      padding: 16px 24px;
+    }
+
+    .theme-chrome-dark .mock-greeting {
+      font-size: 22px;
+      font-weight: 400;
+      color: #e8eaed;
+      margin-bottom: 4px;
+    }
+
+    .theme-chrome-dark .mock-date {
+      font-size: 12px;
+      color: #9aa0a6;
+    }
+
+    .theme-chrome-dark .mock-card {
+      background: #292a2d;
+      border: 1px solid #3c4043;
+      border-radius: 8px;
+      margin: 16px 24px;
+      padding: 16px;
+    }
+
+    .theme-chrome-dark .mock-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #e8eaed;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-chrome-dark .mock-badge {
+      background: rgba(66, 133, 244, 0.24);
+      color: #8ab4f8;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .theme-chrome-dark .mock-tab {
+      background: #35363a;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #e8eaed;
+      border-left: 3px solid #8ab4f8;
+    }
+
+    .theme-chrome-dark .mock-btn {
+      background: #8ab4f8;
+      color: #202124;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    /* ============================================
+       THEME 3: Paper + Material
+       ============================================ */
+    .theme-paper-material .theme-preview {
+      background: #f8f5f0;
+      position: relative;
+    }
+
+    .theme-paper-material .theme-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .theme-paper-material .mock-header {
+      background: transparent;
+      border-bottom: 1px solid #e8e2da;
+      padding: 16px 24px;
+      position: relative;
+    }
+
+    .theme-paper-material .mock-greeting {
+      font-size: 22px;
+      font-weight: 400;
+      color: #1a1613;
+      margin-bottom: 4px;
+      font-family: Georgia, serif;
+    }
+
+    .theme-paper-material .mock-date {
+      font-size: 12px;
+      color: #9a918a;
+    }
+
+    .theme-paper-material .mock-card {
+      background: #fffdf9;
+      border: 1px solid #e8e2da;
+      border-radius: 8px;
+      margin: 16px 24px;
+      padding: 16px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(26, 22, 19, 0.06);
+    }
+
+    .theme-paper-material .mock-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a1613;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-paper-material .mock-badge {
+      background: #e8f0fe;
+      color: #4285f4;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .theme-paper-material .mock-tab {
+      background: #f8f5f0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #1a1613;
+      border-left: 3px solid #4285f4;
+    }
+
+    .theme-paper-material .mock-btn {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    /* ============================================
+       THEME 4: Chrome Modern
+       ============================================ */
+    .theme-chrome-modern .theme-preview {
+      background: #ffffff;
+      position: relative;
+    }
+
+    .theme-chrome-modern .theme-preview::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg,
+        #ea4335 0%, #ea4335 25%,
+        #fbbc04 25%, #fbbc04 50%,
+        #34a853 50%, #34a853 75%,
+        #4285f4 75%, #4285f4 100%
+      );
+    }
+
+    .theme-chrome-modern .mock-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 16px 24px;
+      padding-top: 20px;
+    }
+
+    .theme-chrome-modern .mock-greeting {
+      font-size: 22px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .theme-chrome-modern .mock-date {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .theme-chrome-modern .mock-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      margin: 16px 24px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .theme-chrome-modern .mock-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4285f4, #34a853, #fbbc04, #ea4335);
+    }
+
+    .theme-chrome-modern .mock-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-chrome-modern .mock-badge {
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .theme-chrome-modern .mock-tab {
+      background: #f8f9fa;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #202124;
+      border-left: 3px solid #4285f4;
+    }
+
+    .theme-chrome-modern .mock-btn {
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    .selection-indicator {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #202124;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+    }
+
+    .selection-indicator.visible {
+      display: block;
+    }
+
+    .color-palette {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 0 24px 20px;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .instructions {
+      text-align: center;
+      margin-top: 48px;
+      padding: 24px;
+      background: white;
+      border-radius: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .instructions h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #202124;
+      margin-bottom: 12px;
+    }
+
+    .instructions p {
+      font-size: 14px;
+      color: #5f6368;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">选择你的主题风格</h1>
+  <p class="page-subtitle">点击卡片选择你喜欢的主题,我会帮你应用到 Tab Out 扩展中</p>
+
+  <div class="theme-grid">
+
+    <!-- Theme 1: Material Light -->
+    <div class="theme-card theme-material-light" data-theme="material-light" onclick="selectTheme(this)">
+      <div class="theme-preview">
+        <div class="mock-header">
+          <div class="mock-greeting">Good afternoon</div>
+          <div class="mock-date">FRIDAY, APRIL 16, 2026</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-card-title">
+            GitHub
+            <span class="mock-badge">3 tabs open</span>
+          </div>
+          <div class="mock-tab">github.com/react - React</div>
+          <div class="mock-tab">github.com/vue - Vue</div>
+          <div class="mock-btn">Close all tabs</div>
+        </div>
+      </div>
+      <div class="theme-name">Material Light - 经典谷歌Material主题</div>
+      <div class="theme-description">
+        纯白背景,Material Design风格,使用Google品牌蓝为主色调。清爽现代,类似Chrome新标签页。
+      </div>
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #ffffff;"></div>
+        <div class="color-swatch" style="background: #4285f4;"></div>
+        <div class="color-swatch" style="background: #202124;"></div>
+        <div class="color-swatch" style="background: #5f6368;"></div>
+        <div class="color-swatch" style="background: #e8f0fe;"></div>
+      </div>
+    </div>
+
+    <!-- Theme 2: Chrome Dark -->
+    <div class="theme-card theme-chrome-dark" data-theme="chrome-dark" onclick="selectTheme(this)">
+      <div class="theme-preview">
+        <div class="mock-header">
+          <div class="mock-greeting">Good afternoon</div>
+          <div class="mock-date">FRIDAY, APRIL 16, 2026</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-card-title">
+            GitHub
+            <span class="mock-badge">3 tabs open</span>
+          </div>
+          <div class="mock-tab">github.com/react - React</div>
+          <div class="mock-tab">github.com/vue - Vue</div>
+          <div class="mock-btn">Close all tabs</div>
+        </div>
+      </div>
+      <div class="theme-name">Chrome Dark - Chrome深色模式</div>
+      <div class="theme-description">
+        深灰背景,白色文字,使用Google品牌色作为强调色。现代简约,类似Chrome深色模式。
+      </div>
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #202124;"></div>
+        <div class="color-swatch" style="background: #8ab4f8;"></div>
+        <div class="color-swatch" style="background: #e8eaed;"></div>
+        <div class="color-swatch" style="background: #9aa0a6;"></div>
+        <div class="color-swatch" style="background: #35363a;"></div>
+      </div>
+    </div>
+
+    <!-- Theme 3: Paper + Material -->
+    <div class="theme-card theme-paper-material" data-theme="paper-material" onclick="selectTheme(this)">
+      <div class="theme-preview">
+        <div class="mock-header">
+          <div class="mock-greeting">Good afternoon</div>
+          <div class="mock-date">FRIDAY, APRIL 16, 2026</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-card-title">
+            GitHub
+            <span class="mock-badge">3 tabs open</span>
+          </div>
+          <div class="mock-tab">github.com/react - React</div>
+          <div class="mock-tab">github.com/vue - Vue</div>
+          <div class="mock-btn">Close all tabs</div>
+        </div>
+      </div>
+      <div class="theme-name">Paper + Material - 纸张与Material混合</div>
+      <div class="theme-description">
+        混合风格,保留纸张质感的温暖,但引入Google品牌色作为强调色。更柔和的过渡。
+      </div>
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #f8f5f0;"></div>
+        <div class="color-swatch" style="background: #4285f4;"></div>
+        <div class="color-swatch" style="background: #1a1613;"></div>
+        <div class="color-swatch" style="background: #9a918a;"></div>
+        <div class="color-swatch" style="background: #fffdf9;"></div>
+      </div>
+    </div>
+
+    <!-- Theme 4: Chrome Modern -->
+    <div class="theme-card theme-chrome-modern" data-theme="chrome-modern" onclick="selectTheme(this)">
+      <div class="theme-preview">
+        <div class="mock-header">
+          <div class="mock-greeting">Good afternoon</div>
+          <div class="mock-date">FRIDAY, APRIL 16, 2026</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-card-title">
+            GitHub
+            <span class="mock-badge">3 tabs open</span>
+          </div>
+          <div class="mock-tab">github.com/react - React</div>
+          <div class="mock-tab">github.com/vue - Vue</div>
+          <div class="mock-btn">Close all tabs</div>
+        </div>
+      </div>
+      <div class="theme-name">Chrome Modern - 现代Chrome风格</div>
+      <div class="theme-description">
+        Chrome新标签页风格,带有微妙的Google彩色条纹装饰元素。活力现代。
+      </div>
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #ea4335;"></div>
+        <div class="color-swatch" style="background: #fbbc04;"></div>
+        <div class="color-swatch" style="background: #34a853;"></div>
+        <div class="color-swatch" style="background: #4285f4;"></div>
+        <div class="color-swatch" style="background: #ffffff;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="instructions">
+    <h3>使用说明</h3>
+    <p>点击上方任意主题卡片进行选择。选择后,我会将主题应用到你的 Tab Out 扩展中。每个主题都经过精心设计,既保持谷歌风格,又确保良好的可用性和可读性。</p>
+  </div>
+
+  <div class="selection-indicator" id="selectionIndicator">
+    已选择主题,正在应用...
+  </div>
+
+  <script>
+    let selectedCard = null;
+
+    function selectTheme(card) {
+      // Remove selection from all cards
+      document.querySelectorAll('.theme-card').forEach(c => {
+        c.classList.remove('selected');
+      });
+
+      // Add selection to clicked card
+      card.classList.add('selected');
+      selectedCard = card;
+
+      // Show indicator
+      const indicator = document.getElementById('selectionIndicator');
+      indicator.textContent = `已选择: ${card.querySelector('.theme-name').textContent}`;
+      indicator.classList.add('visible');
+
+      // Send theme choice to Claude (via console log for now)
+      const themeId = card.dataset.theme;
+      console.log('Selected theme:', themeId);
+
+      // Auto-hide indicator after 3 seconds
+      setTimeout(() => {
+        indicator.classList.remove('visible');
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

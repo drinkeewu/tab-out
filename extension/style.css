@@ -5,65 +5,55 @@
    ============================================================ */
 
 :root {
-  --ink: #1a1613;
-  --paper: #f8f5f0;
-  --warm-gray: #e8e2da;
-  --muted: #9a918a;
-  --accent-amber: #c8713a;
-  --accent-sage: #5a7a62;
-  --accent-slate: #5a6b7a;
-  --accent-rose: #b35a5a;
-  --status-active: #3d7a4a;
-  --status-cooling: #b8892e;
-  --status-abandoned: #b35a5a;
-  --card-bg: #fffdf9;
-  --shadow: rgba(26, 22, 19, 0.06);
+  /* Google Material Light Theme */
+  --ink: #202124;
+  --paper: #ffffff;
+  --warm-gray: #e0e0e0;
+  --muted: #5f6368;
+  --accent-amber: #fbbc04;
+  --accent-sage: #34a853;
+  --accent-slate: #4285f4;
+  --accent-rose: #ea4335;
+  --status-active: #34a853;
+  --status-cooling: #fbbc04;
+  --status-abandoned: #ea4335;
+  --card-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --google-blue: #4285f4;
+  --google-blue-light: #e8f0fe;
+  --google-blue-dark: #1967d2;
 }
 
-/* Dark mode — automatically follows system preference */
+/* Dark mode — Chrome Dark Theme */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #e8e5e0;
-    --paper: #1a1613;
-    --warm-gray: #2d2925;
-    --muted: #9a918a;
-    --accent-amber: #d4874e;
-    --accent-sage: #6b9174;
-    --accent-slate: #6b7c8b;
-    --accent-rose: #c46a6a;
-    --status-active: #4d8a5a;
-    --status-cooling: #c89a3e;
-    --status-abandoned: #c46a6a;
-    --card-bg: #221f1b;
+    --ink: #e8eaed;
+    --paper: #202124;
+    --warm-gray: #3c4043;
+    --muted: #9aa0a6;
+    --accent-amber: #fdd663;
+    --accent-sage: #81c995;
+    --accent-slate: #8ab4f8;
+    --accent-rose: #f28b82;
+    --status-active: #81c995;
+    --status-cooling: #fdd663;
+    --status-abandoned: #f28b82;
+    --card-bg: #292a2d;
     --shadow: rgba(0, 0, 0, 0.3);
+    --google-blue: #8ab4f8;
+    --google-blue-light: rgba(66, 133, 244, 0.24);
+    --google-blue-dark: #8ab4f8;
   }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Subtle paper texture */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Dark mode texture adjustment */
-@media (prefers-color-scheme: dark) {
-  body::before {
-    opacity: 0.5;
-  }
 }
 
 .container {
@@ -109,8 +99,8 @@ header {
 
 /* ---- Tab cleanup banner ---- */
 .tab-cleanup-banner {
-  background: linear-gradient(135deg, rgba(200, 113, 58, 0.04), rgba(200, 113, 58, 0.09));
-  border: 1px solid rgba(200, 113, 58, 0.18);
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.04), rgba(66, 133, 244, 0.08));
+  border: 1px solid rgba(66, 133, 244, 0.18);
   border-radius: 8px;
   padding: 16px 24px;
   display: flex;
@@ -129,7 +119,7 @@ header {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(200, 113, 58, 0.1);
+  background: var(--google-blue-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +129,7 @@ header {
 .tab-cleanup-icon svg {
   width: 18px;
   height: 18px;
-  color: var(--accent-amber);
+  color: var(--google-blue);
 }
 
 .tab-cleanup-text {
@@ -153,13 +143,13 @@ header {
 }
 
 .tab-cleanup-btn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 20px;
-  border-radius: 6px;
+  border-radius: 4px;
   border: none;
-  background: var(--accent-amber);
+  background: var(--google-blue);
   color: white;
   cursor: pointer;
   transition: all 0.2s;
@@ -167,14 +157,14 @@ header {
 }
 
 .tab-cleanup-btn:hover {
-  opacity: 0.85;
-  transform: translateY(-1px);
+  opacity: 0.9;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.24);
 }
 
 /* ---- Nudge banner ---- */
 .nudge-banner {
-  background: linear-gradient(135deg, rgba(179, 90, 90, 0.04), rgba(179, 90, 90, 0.08));
-  border: 1px solid rgba(179, 90, 90, 0.15);
+  background: linear-gradient(135deg, rgba(234, 67, 53, 0.04), rgba(234, 67, 53, 0.08));
+  border: 1px solid rgba(234, 67, 53, 0.15);
   border-radius: 8px;
   padding: 16px 24px;
   display: flex;
@@ -187,7 +177,7 @@ header {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(179, 90, 90, 0.1);
+  background: rgba(234, 67, 53, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -263,9 +253,10 @@ header {
   overflow: hidden;
   break-inside: avoid;       /* don't split a card across columns */
   margin-bottom: 12px;       /* vertical spacing (replaces grid gap) */
+  box-shadow: 0 1px 3px var(--shadow);
 }
 
-/* Colored top border instead of side bar for grid cards */
+/* Material-style colored top border */
 .mission-card::before {
   content: '';
   position: absolute;
@@ -277,12 +268,12 @@ header {
 }
 
 .mission-card.has-active-bar::before { background: var(--status-active); }
-.mission-card.has-amber-bar::before { background: var(--accent-amber); }
+.mission-card.has-amber-bar::before { background: var(--google-blue); }
 .mission-card.has-neutral-bar::before { background: var(--warm-gray); }
 
 .mission-card:hover {
-  box-shadow: 0 4px 20px var(--shadow);
-  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow);
+  transform: translateY(-2px);
 }
 
 /* Closing animation — card scales down and fades out */
@@ -337,17 +328,17 @@ header {
 
 .mission-tag.active {
   color: var(--status-active);
-  background: rgba(61, 122, 74, 0.08);
+  background: rgba(52, 168, 83, 0.12);
 }
 
 .mission-tag.cooling {
-  color: var(--status-cooling);
-  background: rgba(184, 137, 46, 0.08);
+  color: #f9ab00;
+  background: rgba(251, 188, 4, 0.12);
 }
 
 .mission-tag.abandoned {
   color: var(--status-abandoned);
-  background: rgba(179, 90, 90, 0.08);
+  background: rgba(234, 67, 53, 0.12);
 }
 
 /* Tab indicator badge — shows how many Chrome tabs are still open for this mission */
@@ -357,10 +348,10 @@ header {
   gap: 4px;
   font-size: 10px;
   font-weight: 500;
-  color: var(--accent-amber);
-  background: rgba(200, 113, 58, 0.08);
+  color: var(--google-blue-dark);
+  background: var(--google-blue-light);
   padding: 2px 8px;
-  border-radius: 3px;
+  border-radius: 12px;
 }
 
 .open-tabs-badge svg {
@@ -423,13 +414,13 @@ header {
 
 /* Duplicate badge */
 .chip-dupe-badge {
-  color: var(--accent-amber);
+  color: var(--google-blue-dark);
   font-weight: 600;
 }
 
 /* Duplicate border highlight */
 .chip-has-dupes {
-  border-color: rgba(200, 113, 58, 0.25);
+  border-color: rgba(66, 133, 244, 0.25);
 }
 
 /* Action buttons grouped on the right */
@@ -468,13 +459,13 @@ header {
 }
 
 .chip-save:hover {
-  color: var(--accent-sage);
-  background: rgba(90, 122, 98, 0.08);
+  color: var(--status-active);
+  background: rgba(52, 168, 83, 0.12);
 }
 
 .chip-close:hover {
   color: var(--status-abandoned);
-  background: rgba(179, 90, 90, 0.08);
+  background: rgba(234, 67, 53, 0.12);
 }
 
 .page-chip.clickable {
@@ -483,7 +474,7 @@ header {
 }
 
 .page-chip.clickable:hover {
-  background: rgba(200, 113, 58, 0.04);
+  background: var(--google-blue-light);
 }
 
 /* "+N more" overflow chip */
@@ -525,7 +516,7 @@ header {
 
 .action-btn {
   font-size: 11px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 500;
   padding: 5px 14px;
   border-radius: 4px;
@@ -550,35 +541,36 @@ header {
 }
 
 .action-btn.primary {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--google-blue);
+  color: white;
+  border-color: var(--google-blue);
 }
 
 .action-btn.primary:hover {
-  opacity: 0.85;
+  opacity: 0.9;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.24);
 }
 
 .action-btn.close-tabs {
-  border-color: rgba(200, 113, 58, 0.3);
-  color: var(--accent-amber);
-  background: rgba(200, 113, 58, 0.04);
+  border-color: rgba(234, 67, 53, 0.3);
+  color: var(--status-abandoned);
+  background: rgba(234, 67, 53, 0.04);
 }
 
 .action-btn.close-tabs:hover {
-  background: rgba(200, 113, 58, 0.1);
-  border-color: var(--accent-amber);
+  background: rgba(234, 67, 53, 0.12);
+  border-color: var(--status-abandoned);
 }
 
 .action-btn.save-tabs {
-  border-color: rgba(90, 122, 98, 0.3);
-  color: var(--accent-sage);
-  background: rgba(90, 122, 98, 0.04);
+  border-color: rgba(52, 168, 83, 0.3);
+  color: var(--status-active);
+  background: rgba(52, 168, 83, 0.04);
 }
 
 .action-btn.save-tabs:hover {
-  background: rgba(90, 122, 98, 0.1);
-  border-color: var(--accent-sage);
+  background: rgba(52, 168, 83, 0.12);
+  border-color: var(--status-active);
 }
 
 .action-btn.danger {
@@ -666,10 +658,10 @@ footer {
 }
 
 .refresh-btn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 11px;
   font-weight: 500;
-  color: var(--accent-amber);
+  color: var(--google-blue);
   background: none;
   border: none;
   cursor: pointer;
@@ -747,12 +739,12 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(90, 122, 98, 0.1);
-  border: 1.5px solid rgba(90, 122, 98, 0.3);
+  background: rgba(52, 168, 83, 0.12);
+  border: 1.5px solid rgba(52, 168, 83, 0.3);
 
-  /* Soft sage glow */
-  box-shadow: 0 0 0 8px rgba(90, 122, 98, 0.05),
-              0 0 0 16px rgba(90, 122, 98, 0.03);
+  /* Soft green glow */
+  box-shadow: 0 0 0 8px rgba(52, 168, 83, 0.05),
+              0 0 0 16px rgba(52, 168, 83, 0.03);
 
   display: flex;
   align-items: center;
@@ -765,7 +757,7 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
 .empty-checkmark svg {
   width: 26px;
   height: 26px;
-  color: var(--accent-sage);
+  color: var(--status-active);
   stroke-width: 2.5;
 }
 
@@ -806,9 +798,9 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
   justify-content: space-between;
   gap: 12px;
 
-  /* Sage green tint — matches accent-sage but very light */
-  background: linear-gradient(135deg, rgba(90, 122, 98, 0.05), rgba(90, 122, 98, 0.10));
-  border: 1px solid rgba(90, 122, 98, 0.22);
+  /* Green tint — matches status-active but very light */
+  background: linear-gradient(135deg, rgba(52, 168, 83, 0.05), rgba(52, 168, 83, 0.10));
+  border: 1px solid rgba(52, 168, 83, 0.22);
   border-radius: 8px;
   padding: 10px 16px;
 
@@ -836,7 +828,7 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
 .update-banner-icon {
   width: 16px;
   height: 16px;
-  color: var(--accent-sage);
+  color: var(--status-active);
   flex-shrink: 0;
   opacity: 0.85;
 }
@@ -857,15 +849,15 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
   flex-shrink: 0;
 }
 
-/* "Update now" button — small, filled, sage green */
+/* "Update now" button — small, filled, green */
 .update-banner-btn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: #fff;
-  background: var(--accent-sage);
+  background: var(--status-active);
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 5px 12px;
   cursor: pointer;
   letter-spacing: 0.2px;
@@ -874,7 +866,8 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
 }
 
 .update-banner-btn:hover {
-  background: #4a6952; /* slightly darker sage */
+  background: #2d9248; /* slightly darker green */
+  box-shadow: 0 2px 8px rgba(52, 168, 83, 0.24);
 }
 
 .update-banner-btn:disabled {
@@ -969,7 +962,7 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
   width: 18px;
   height: 18px;
   border: 2px solid var(--warm-gray);
-  border-radius: 4px;
+  border-radius: 3px;
   cursor: pointer;
   flex-shrink: 0;
   margin-top: 1px;
@@ -978,12 +971,12 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
 }
 
 .deferred-checkbox:hover {
-  border-color: var(--accent-sage);
+  border-color: var(--status-active);
 }
 
 .deferred-checkbox:checked {
-  background: var(--accent-sage);
-  border-color: var(--accent-sage);
+  background: var(--status-active);
+  border-color: var(--status-active);
 }
 
 /* Checkmark inside the checkbox */
@@ -1017,7 +1010,7 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
 }
 
 .deferred-title:hover {
-  color: var(--accent-amber);
+  color: var(--google-blue);
 }
 
 .deferred-meta {
@@ -1140,7 +1133,7 @@ footer { animation: fadeUp 0.5s ease 0.65s both; }
 }
 
 .archive-search:focus {
-  border-color: var(--accent-amber);
+  border-color: var(--google-blue);
 }
 
 .archive-search::placeholder {
