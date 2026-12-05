@@ -345,16 +345,7 @@ function playCloseSound() {
  * Pure CSS + JS, no libraries.
  */
 function shootConfetti(x, y) {
-  const colors = [
-    '#4285f4', // Google Blue
-    '#8ab4f8', // Blue light
-    '#34a853', // Google Green
-    '#81c995', // Green light
-    '#fbbc04', // Google Yellow
-    '#fdd663', // Yellow light
-    '#ea4335', // Google Red
-    '#f28b82', // Red light
-  ];
+  const colors = ['#4285f4', '#ea4335', '#fbbc04', '#34a853'];
 
   const particleCount = 17;
 
@@ -819,7 +810,7 @@ function renderDomainCard(group) {
   </span>`;
 
   const dupeBadge = hasDupes
-    ? `<span class="open-tabs-badge" style="color:var(--google-blue-dark);background:var(--google-blue-light);">
+    ? `<span class="open-tabs-badge duplicate-badge">
         ${totalExtras} duplicate${totalExtras !== 1 ? 's' : ''}
       </span>`
     : '';
@@ -878,8 +869,7 @@ function renderDomainCard(group) {
   }
 
   return `
-    <div class="mission-card domain-card ${hasDupes ? 'has-amber-bar' : 'has-neutral-bar'}" data-domain-id="${stableId}">
-      <div class="status-bar"></div>
+    <div class="mission-card domain-card" data-domain-id="${stableId}" tabindex="-1">
       <div class="mission-content">
         <div class="mission-top">
           <span class="mission-name">${isLanding ? 'Homepages' : (group.label || friendlyDomain(group.domain))}</span>
@@ -1404,8 +1394,6 @@ document.addEventListener('click', async (e) => {
           setTimeout(() => badge.remove(), 200);
         }
       });
-      card.classList.remove('has-amber-bar');
-      card.classList.add('has-neutral-bar');
     }
 
     showToast('Closed duplicates, kept one copy each');
@@ -1477,57 +1465,6 @@ document.addEventListener('input', async (e) => {
 
 
 /* ----------------------------------------------------------------
-   THEME DETECTION — Auto-follow system dark mode
-   ---------------------------------------------------------------- */
-
-/**
- * initThemeDetection()
- *
- * Listens for system theme changes and automatically updates the UI.
- * No manual toggle needed — follows prefers-color-scheme automatically.
- */
-function initThemeDetection() {
-  // Check if browser supports dark mode detection
-  if (!window.matchMedia) return;
-
-  const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-  // Log initial theme for debugging
-  console.log('[tab-out] Theme mode:', darkModeQuery.matches ? 'dark' : 'light');
-
-  // Listen for theme changes (e.g., when user changes system settings)
-  darkModeQuery.addEventListener('change', (e) => {
-    console.log('[tab-out] Theme changed to:', e.matches ? 'dark' : 'light');
-    // CSS variables automatically update via @media query
-    // No need to manually update styles
-  });
-}
-
-
-/* ----------------------------------------------------------------
-   PAGE VISIBILITY — Auto-refresh when returning to the tab
-   ---------------------------------------------------------------- */
-
-/**
- * initVisibilityListener()
- *
- * Listens for when the user switches back to the Tab Out page.
- * When the page becomes visible again, re-fetch tabs and re-render
- * so the dashboard always shows the current state.
- */
-function initVisibilityListener() {
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      console.log('[tab-out] Page visible again, refreshing dashboard');
-      renderDashboard();
-    }
-  });
-}
-
-
-/* ----------------------------------------------------------------
    INITIALIZE
    ---------------------------------------------------------------- */
-initThemeDetection();
-initVisibilityListener();
 renderDashboard();
